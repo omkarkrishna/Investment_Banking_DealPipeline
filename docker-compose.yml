@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: ./InvestmentBanking-dealpipeline
+    container_name: dealpipeline-backend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./investment-banking-deal-pipeline-frontend
+    container_name: dealpipeline-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
